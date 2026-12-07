@@ -1,0 +1,219 @@
+/* =====================================================
+   OUTAKE COLLECTIVE : OBSIDIAN THEME
+   Load LAST on every page (after style.css, packages.css, tickets.css).
+   To roll back, remove the <link> to this file and the Inter font link.
+   ===================================================== */
+
+:root {
+  --black: #000000;
+  --off-black: #0a0a0b;
+  --dark: #0d0d0f;
+  --mid: #1d1d1f;
+  --border: rgba(255,255,255,0.12);
+  --white: #f5f5f7;
+  --cream: #f5f5f7;
+  --accent: #c8b89a;
+  --accent2: #ffffff;
+  --text-muted: rgba(245,245,247,0.62);
+  --font-display: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --font-serif: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --font-body: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --radius: 24px;
+}
+
+body { background: #000; font-weight: 400; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1180px; }
+
+/* ---------- TYPE ---------- */
+.hero-headline, .page-title, .cta-headline, .about-headline, .partners-headline,
+.ticket-info h2, .ticket-success-inner h1, .division-content h3, .service-name,
+.stat-number, .ticket-checkout-header h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: none;
+}
+.hero-headline {
+  font-size: clamp(52px, 10vw, 144px);
+  line-height: 0.98; letter-spacing: -0.04em;
+}
+.hero-headline em, .cta-headline em {
+  font-family: var(--font-display); font-style: normal;
+  color: var(--white); font-size: 1em;
+}
+.page-title {
+  font-size: clamp(48px, 9vw, 120px);
+  line-height: 1; letter-spacing: -0.04em;
+}
+.page-sub {
+  font-family: var(--font-body); font-style: normal;
+  font-size: clamp(18px, 2.2vw, 24px); font-weight: 400; line-height: 1.4;
+}
+.hero-sub { font-size: 21px; line-height: 1.45; }
+
+.section-eyebrow, .hero-eyebrow, .page-breadcrumb, .about-label {
+  font-size: 19px; letter-spacing: 0; text-transform: none;
+  color: var(--accent); font-weight: 600;
+}
+.page-breadcrumb { font-size: 17px; }
+
+h2 { letter-spacing: -0.035em; font-weight: 600; }
+
+/* ---------- NAV (blurred Apple bar) ---------- */
+#navbar {
+  padding: 0 28px; height: 52px;
+  background: rgba(0,0,0,0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+#navbar.scrolled { padding: 0 28px; background: rgba(0,0,0,0.78); }
+.logo-img, .nav-logo-img { height: 26px; }
+
+@media (min-width: 981px) {
+  .nav-menu-btn, .nav-close, .nav-footer { display: none; }
+  .nav-overlay {
+    position: static; inset: auto; transform: none; background: transparent;
+    padding: 0; flex-direction: row; z-index: auto; display: flex;
+  }
+  .nav-overlay-inner { flex-direction: row; height: auto; }
+  .nav-links { flex-direction: row; gap: 4px; }
+  .nav-link {
+    font-family: var(--font-body); font-size: 13px; letter-spacing: 0;
+    font-weight: 400; color: rgba(245,245,247,0.8);
+    padding: 8px 12px; border-radius: 980px;
+  }
+  .nav-link:hover { color: #fff; transform: none; background: rgba(255,255,255,0.08); }
+}
+@media (max-width: 980px) {
+  .nav-menu-btn { border-radius: 980px; padding: 10px 14px; }
+  .nav-overlay { background: rgba(0,0,0,0.96); backdrop-filter: blur(20px); }
+  .nav-link {
+    font-family: var(--font-body); font-weight: 600;
+    font-size: clamp(34px, 9vw, 56px); letter-spacing: -0.03em;
+  }
+  .nav-link:hover { color: var(--accent); transform: none; }
+}
+
+/* ---------- BUTTONS (pills) ---------- */
+.btn-primary, .btn-ghost, .btn-outline {
+  border-radius: 980px; padding: 14px 28px;
+  font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none;
+}
+.btn-primary { background: #f5f5f7; color: #000; }
+.btn-primary:hover { background: #fff; transform: scale(1.03); }
+.btn-ghost, .btn-outline { border: 1px solid rgba(255,255,255,0.5); color: #f5f5f7; }
+.btn-ghost:hover, .btn-outline:hover { background: #f5f5f7; color: #000; border-color: #f5f5f7; }
+.link-arrow { font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--accent); }
+.link-arrow:hover { letter-spacing: 0; opacity: 0.8; }
+
+/* ---------- HERO ---------- */
+.hero { align-items: center; justify-content: center; text-align: center; padding: 120px 28px 100px; }
+.hero-content { max-width: 1100px; margin: 0 auto; }
+.hero-sub { margin-left: auto; margin-right: auto; max-width: 640px; }
+.hero-cta { justify-content: center; }
+.hero-bg-img { filter: saturate(0.8) brightness(0.75); }
+.hero-bg-overlay {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.85) 100%),
+              linear-gradient(to top, #000 0%, transparent 40%);
+}
+.hero-scroll-hint { display: none; }
+
+.page-hero { min-height: 62vh; padding: 120px 28px 80px; text-align: center; align-items: center; justify-content: center; border-bottom: none; }
+.page-hero-inner { text-align: center; }
+.page-sub { margin-left: auto; margin-right: auto; }
+.page-hero-bg-img { filter: saturate(0.7) brightness(0.7); }
+.page-hero-bg-overlay {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%),
+              linear-gradient(to top, #000 0%, transparent 45%);
+}
+.page-hero-plain { background: radial-gradient(ellipse 60% 60% at 50% 20%, rgba(200,184,154,0.08) 0%, transparent 65%), #000; }
+
+/* ---------- SECTIONS ---------- */
+.about-strip, .divisions, .featured-work, .music-services, .roster-section,
+.prod-highlights, .partners-full, .stats-section, .contact-main {
+  border-bottom: none; padding-top: 120px; padding-bottom: 120px;
+}
+.divisions, .roster-section, .partners-full, .stats-section { background: #0a0a0b; }
+.about-headline, .partners-headline { letter-spacing: -0.03em; font-size: clamp(32px, 4.5vw, 60px); line-height: 1.08; }
+.cta-headline { font-size: clamp(44px, 7vw, 104px); letter-spacing: -0.04em; line-height: 1; }
+.service-name { font-size: clamp(28px, 4vw, 52px); letter-spacing: -0.03em; }
+.service-row:hover .service-name { color: var(--white); }
+
+/* ---------- CARDS ---------- */
+.division-card, .roster-card, .partner-card, .prod-item, .work-thumb,
+.ticket-checkout-card, .apparel-thumb-1, .apparel-thumb-2, .apparel-thumb-3,
+.gallery-item, .stat-item {
+  border-radius: var(--radius); overflow: hidden;
+}
+.division-card, .roster-card, .partner-card {
+  background: #0d0d0f; border: 1px solid rgba(255,255,255,0.12);
+  transition: transform 0.5s var(--ease), border-color 0.3s, background 0.3s;
+}
+.division-card:hover, .roster-card:hover, .partner-card:hover {
+  transform: scale(1.02); border-color: rgba(255,255,255,0.35); background: #0d0d0f;
+}
+.division-card::after { display: none; }
+.work-item:hover .work-thumb { transform: scale(1.02); }
+.divisions-grid { gap: 20px; background: none; border: none; }
+.work-grid, .roster-grid, .prod-grid, .partners-section-grid { gap: 20px; }
+
+.stat-number { font-size: clamp(56px, 8vw, 104px); letter-spacing: -0.04em; }
+.stat-item:hover { background: transparent; }
+.stat-item:hover .stat-number { color: var(--white); }
+
+/* ---------- MARQUEE ---------- */
+.marquee-wrap { border-color: rgba(255,255,255,0.08); }
+.marquee-track span { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
+
+/* ---------- FORMS ---------- */
+.form-group input, .form-group select, .form-group textarea {
+  border-radius: 14px; background: #0d0d0f; border: 1px solid rgba(255,255,255,0.14);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(255,255,255,0.5); }
+.filter-btn { border-radius: 980px; text-transform: none; letter-spacing: 0; font-size: 15px; }
+.filter-btn:hover, .filter-btn.active { background: #f5f5f7; color: #000; border-color: #f5f5f7; }
+
+/* ---------- TICKETS ---------- */
+.ticket-checkout-card { border: 1px solid rgba(255,255,255,0.18); background: #0d0d0f; padding: 44px; }
+.ticket-checkout-header h3 { font-size: 64px; letter-spacing: -0.04em; }
+.ticket-detail-item h5 { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.ticket-detail-item p { font-size: 19px; }
+.ticket-info h2 { letter-spacing: -0.035em; font-size: clamp(36px, 5vw, 64px); }
+.ticket-note { border-left: none; padding-left: 0; }
+.qty-stepper { border-radius: 980px; }
+.qty-stepper button { background: #1d1d1f; }
+.ticket-qty-row label, .ticket-total-row { letter-spacing: 0; text-transform: none; }
+.ticket-total-row span:last-child { font-family: var(--font-body); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
+.ticket-checkout-btn { font-size: 17px; padding: 16px 28px; }
+.ticket-success-inner h1 { letter-spacing: -0.04em; font-size: clamp(56px, 9vw, 120px); }
+.ticket-success-section { text-align: center; justify-content: center; }
+.ticket-success-inner { margin: 0 auto; }
+.ticket-success-actions { justify-content: center; }
+
+/* ---------- FOOTER ---------- */
+.site-footer { background: #000; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-nav h5, .footer-social h5 { letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--white); font-weight: 600; }
+
+/* ---------- MOTION ---------- */
+.reveal { transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 700px) {
+  .container { padding: 0 22px; }
+  .about-strip, .divisions, .featured-work, .music-services, .roster-section,
+  .prod-highlights, .partners-full, .stats-section, .contact-main { padding-top: 80px; padding-bottom: 80px; }
+}
+
+/* ---------- TICKETS BANNER (sits under the fixed nav) ---------- */
+.tickets-banner {
+  margin-top: 52px; background: #1d1d1f; color: var(--accent);
+  padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.tickets-banner:hover { background: #2a2a2d; }
+.tickets-banner-text { font-size: 14px; letter-spacing: 0; font-weight: 500; }
+.hero { min-height: calc(100vh - 100px); }
+.ticket-info h2 { line-height: 1.05; margin: 12px 0 32px; }
