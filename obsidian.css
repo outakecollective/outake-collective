@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap');
 /* =====================================================
    OUTAKE COLLECTIVE : OBSIDIAN THEME
    Load LAST on every page (after style.css, packages.css, tickets.css).
@@ -18,7 +18,7 @@
   --text-muted: rgba(245,245,247,0.62);
   --font-display: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
   --font-serif: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
-  --font-body: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --font-body: 'Montserrat', -apple-system, 'Helvetica Neue', sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radius: 24px;
 }
@@ -219,23 +219,13 @@ h2 { letter-spacing: -0.035em; font-weight: 600; }
 .hero { min-height: calc(100vh - 100px); }
 .ticket-info h2 { line-height: 1.05; margin: 12px 0 32px; }
 
-/* ---------- HEADLINE FONT: ARCHIVO EXPANDED (bold) ---------- */
-:root { --font-head: 'Archivo', 'Inter', sans-serif; }
-.hero-headline, .page-title, .cta-headline, .about-headline, .partners-headline,
-.ticket-info h2, .ticket-success-inner h1, .division-content h3, .service-name,
-.stat-number, .ticket-checkout-header h3, .popup-alert-text h3 {
-  font-family: var(--font-head);
+
+/* ---------- PAGE HEADER ONLY: ARCHIVO EXPANDED (bold) ---------- */
+.hero-headline, .page-title {
+  font-family: 'Archivo', 'Inter', sans-serif;
   font-stretch: 125%; font-variation-settings: 'wdth' 125;
-  font-weight: 800; text-transform: uppercase;
+  font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em;
 }
-.hero-headline { font-size: clamp(44px, 8.2vw, 124px); line-height: 0.98; letter-spacing: -0.025em; }
-.page-title { font-size: clamp(40px, 7.4vw, 108px); line-height: 1; letter-spacing: -0.025em; }
-.cta-headline { font-size: clamp(40px, 6.6vw, 96px); line-height: 1; letter-spacing: -0.025em; }
-.about-headline, .partners-headline { font-size: clamp(26px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
-.ticket-info h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -0.02em; line-height: 1.05; }
-.ticket-success-inner h1 { font-size: clamp(44px, 7.5vw, 100px); letter-spacing: -0.025em; }
-.ticket-checkout-header h3 { font-size: 52px; letter-spacing: -0.02em; }
-.stat-number { font-size: clamp(44px, 6vw, 80px); letter-spacing: -0.02em; }
-.service-name { font-size: clamp(22px, 3vw, 40px); letter-spacing: -0.015em; }
-.hero-headline em, .cta-headline em { font-family: var(--font-head); font-style: normal; }
-.ticket-total-row span:last-child { font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 24px; }
+.hero-headline { font-size: clamp(44px, 8.2vw, 124px); line-height: 0.98; }
+.page-title { font-size: clamp(40px, 7.4vw, 108px); line-height: 1; }
+.hero-headline em { font-family: inherit; font-style: normal; color: inherit; }
