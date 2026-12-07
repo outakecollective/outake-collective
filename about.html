@@ -11,6 +11,184 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="obsidian.css">
+<style>
+/* Spacing fixes for About page */
+/* ==========================================================
+   about-spacing.css
+   Spacing fixes for about.html
+   Link this LAST in <head>, after style.css and obsidian.css
+   ========================================================== */
+
+/* ---------- Shared container + section rhythm ---------- */
+.about-strip .container,
+.about-story .container,
+.about-divisions .container,
+.about-events .container,
+.about-cta-section .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 48px);
+  padding-right: clamp(20px, 5vw, 48px);
+}
+
+.about-strip,
+.about-story,
+.about-divisions,
+.about-events,
+.about-cta-section {
+  padding-top: clamp(64px, 10vw, 128px);
+  padding-bottom: clamp(64px, 10vw, 128px);
+}
+
+/* Small label above a section title */
+.section-eyebrow,
+.about-label {
+  display: block;
+  margin: 0 0 24px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* ---------- Hero ---------- */
+.page-hero-inner {
+  padding-top: clamp(120px, 18vw, 200px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+  padding-left: clamp(20px, 5vw, 48px);
+  padding-right: clamp(20px, 5vw, 48px);
+}
+.page-breadcrumb { margin: 0 0 24px; }
+.page-title      { margin: 0 0 24px; line-height: 0.95; }
+.page-sub        { margin: 0; }
+
+/* ---------- Two-column layout (label left, text right) ---------- */
+.about-grid,
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 3fr;
+  column-gap: clamp(32px, 6vw, 96px);
+  row-gap: 24px;
+  align-items: start;
+}
+
+.about-headline {
+  margin: 0 0 32px;
+  line-height: 1.25;
+}
+.about-body {
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.7;
+}
+
+/* ---------- Our Story ---------- */
+.story-body {
+  margin: 0 0 24px;
+  max-width: 62ch;
+  line-height: 1.75;
+}
+.story-quote {
+  margin: 48px 0 0;
+  padding: 8px 0 8px 28px;
+  border-left: 2px solid rgba(128, 128, 128, 0.5);
+  max-width: 56ch;
+  line-height: 1.5;
+}
+
+/* ---------- What We Do (cards) ---------- */
+.about-divisions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: 40px;
+}
+.about-division-card {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+.about-division-num { margin: 0 0 20px; font-size: 0.8rem; letter-spacing: 0.15em; }
+.about-division-card h3 { margin: 0 0 16px; }
+.about-division-card p  { margin: 0 0 28px; line-height: 1.7; }
+.about-division-card .link-arrow { margin-top: auto; } /* pins link to card bottom */
+
+/* ---------- Events ---------- */
+.events-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.event-tag {
+  padding: 10px 20px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- CTA ---------- */
+.about-cta-section { text-align: center; }
+.about-cta-body {
+  margin: 0 auto 40px;
+  max-width: 60ch;
+  line-height: 1.7;
+}
+.about-cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: clamp(48px, 7vw, 88px) 0 32px;
+}
+.site-footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 48px);
+  padding-right: clamp(20px, 5vw, 48px);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: clamp(32px, 5vw, 80px);
+  margin-bottom: 56px;
+}
+.footer-brand p  { margin: 16px 0 0; line-height: 1.6; }
+.footer-nav,
+.footer-social   { display: flex; flex-direction: column; gap: 10px; }
+.footer-nav h5,
+.footer-social h5 { margin: 0 0 12px; }
+.footer-social-link { display: flex; align-items: center; gap: 10px; }
+.social-icon     { width: 18px; height: 18px; object-fit: contain; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .about-grid,
+  .story-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .about-divisions-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-cta-btns { flex-direction: column; align-items: stretch; }
+}
+
+</style>
 </head>
 <body>
 
@@ -45,7 +223,7 @@
 <!-- HERO -->
 <section class="page-hero">
   <div class="page-hero-bg">
-    <img src="img-recap-04.jpg" alt="" class="hero-bg-img" style="opacity:0.3;">
+    <img src="img-prod-expsr-5.2.jpg" alt="" class="hero-bg-img" style="opacity:0.3;">
     <div class="hero-bg-overlay"></div>
   </div>
   <div class="page-hero-inner">
